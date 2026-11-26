@@ -37,6 +37,7 @@ import androidx.core.content.edit
 import com.example.cpsc411_project.R
 import com.example.cpsc411_project.SoundManager
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.ContentScale
 
 @Composable
 fun LoadingScreen(onContinue: () -> Unit) {
@@ -59,6 +60,12 @@ fun LoadingScreen(onContinue: () -> Unit) {
             .safeDrawingPadding(), // <--- Added this line
         contentAlignment = Alignment.Center
     ) {
+        Image(
+            painter = painterResource(id = R.drawable.loading_screen_bg),
+            contentDescription = "Loading Background",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(32.dp)
