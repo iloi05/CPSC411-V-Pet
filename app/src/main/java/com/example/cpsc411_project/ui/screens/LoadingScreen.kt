@@ -1,6 +1,5 @@
 package com.example.cpsc411_project.ui.screens
 
-import android.content.Context
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -24,36 +23,35 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.core.content.edit
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.cpsc411_project.R
-import com.example.cpsc411_project.SoundManager
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.layout.ContentScale
+import com.example.cpsc411_project.ui.pet.LoadingViewModel
+@Composable
+fun LoadingScreen(onContinue: () -> Unit, viewModel: LoadingViewModel = viewModel())
+{
+    LaunchedEffect(Unit) { viewModel.onScreenShown() }
+
+    LoadingContent(
+        onPetChosen = { type ->
+            viewModel.choosePet(type)
+            onContinue()
+        }
+    )
+
+}
 
 @Composable
-fun LoadingScreen(onContinue: () -> Unit) {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("pet", Context.MODE_PRIVATE) }
-    // saving which pet was chosen
-    fun choosePet(type: String) {
-        prefs.edit(commit = true) {
-            putString("pet_type", type)
-        }
-        onContinue()
-    }
-    LaunchedEffect(Unit) {
-        SoundManager.pauseMusic()
-    }
-
+fun LoadingContent(onPetChosen: (String) -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -77,12 +75,12 @@ fun LoadingScreen(onContinue: () -> Unit) {
                 PetSelectionCard(
                     petName = "Dog",
                     imageRes = R.drawable.dog, // Make sure the file is named dog.png
-                    onClick = { choosePet("dog") }
+                    onClick = { onPetChosen("dog") }
                 )
                 PetSelectionCard(
                     petName = "Cat",
                     imageRes = R.drawable.cat, // Make sure the file is named cat.png
-                    onClick = { choosePet("cat") }
+                    onClick = { onPetChosen("cat") }
                 )
             }
         }
