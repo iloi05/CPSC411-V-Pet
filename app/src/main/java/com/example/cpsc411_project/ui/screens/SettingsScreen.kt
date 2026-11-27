@@ -1,15 +1,19 @@
 package com.example.cpsc411_project.ui.screens
 
 import android.graphics.BitmapFactory
-import com.example.cpsc411_project.SoundManager
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding // <--- Added import
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -17,53 +21,62 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-import com.example.cpsc411_project.R
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.foundation.Canvas
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
-import kotlin.math.roundToInt
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.height
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.detectTapGestures
-import  androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.platform.LocalResources
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.cpsc411_project.R
+import com.example.cpsc411_project.ui.pet.SettingsViewModel
+import kotlin.math.roundToInt
 
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
     onRepickPet: () -> Unit,
-    onLogout: () -> Unit // <--- Added logout callback
+    onLogout: () -> Unit, // <--- Added logout callback
+    viewModel: SettingsViewModel = viewModel()
 ) {
-    val context = LocalContext.current
-    // State to control whether the confirmation pop-ups are visible
+    val volume by viewModel.volume.collectAsState()
+
+    LaunchedEffect(Unit) { viewModel.onScreenShown() }
+
+    SettingsContent(
+        volume = volume,
+        onVolumeChange = viewModel::setVolume,
+        onBack = onBack,
+        onRepickPet = onRepickPet,
+        onLogout = onLogout
+    )
+}
+
+@Composable
+fun SettingsContent(
+    volume: Float,
+    onVolumeChange: (Float) -> Unit,
+    onBack: () -> Unit,
+    onRepickPet: () -> Unit,
+    onLogout: () -> Unit
+) {
     var showRepickDialog by remember { mutableStateOf(false) }
     var showLogoutDialog by remember { mutableStateOf(false) }
-    var volume by remember { mutableFloatStateOf(SoundManager.getVolume()) }
-
-    // starts music when game is opened (game screen and setting screen only)
-    LaunchedEffect(Unit) {
-        SoundManager.startMusic(context)
-    }
-
     Box(modifier = Modifier.fillMaxSize()) {
 
         // If you want to change background make sure to have/change the image named
@@ -96,10 +109,7 @@ fun SettingsScreen(
                 sheetRes = R.drawable.settings,
                 volume = volume,
                 // volume bar sprite reports change
-                onVolumeChange = {
-                    volume = it // brown bars turn green vice versa
-                    SoundManager.setVolume(context, it) // saves changed volume
-                },
+                onVolumeChange = onVolumeChange,
                 modifier = Modifier.width(200.dp).height(60.dp),
                 emptyX = 2, fullX = 50, srcY = 195, srcW = 44, srcH = 12,
                 thumbX = 2, thumbY = 214, thumbW = 16, thumbH = 22
