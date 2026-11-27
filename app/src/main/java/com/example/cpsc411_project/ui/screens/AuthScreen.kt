@@ -1,33 +1,28 @@
 package com.example.cpsc411_project.ui.screens
 
-import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.edit
-import com.example.cpsc411_project.SoundManager
-import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.cpsc411_project.ui.pet.AuthViewModel
 
 @Composable
-fun AuthScreen(onAuthSuccess: () -> Unit) {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE) }
-
+fun AuthScreen(onAuthSuccess: () -> Unit, viewModel: AuthViewModel = viewModel()
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isLoginMode by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
-        SoundManager.pauseMusic()
+        viewModel.onScreenShown()
     }
 
     Column(
@@ -85,36 +80,11 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
 
         Button(
             onClick = {
-                if (email.isBlank() || password.isBlank()) {
-                    errorMessage = "Please fill in all fields."
-                    return@Button
-                }
-
-                if (isLoginMode) {
-                    // LOGIN LOGIC
-                    val savedEmail = prefs.getString("email", null)
-                    val savedPassword = prefs.getString("password", null)
-
-                    if (email == savedEmail && password == savedPassword) {
-                        // Save login state
-                        prefs.edit(commit = true) { putBoolean("isLoggedIn", true) }
-                        onAuthSuccess()
-                    } else {
-                        errorMessage = "Incorrect email or password."
-                    }
+                val error = viewModel.submit(email, password, isLoginMode)
+                if (error == null) {
+                    onAuthSuccess()
                 } else {
-                    // CREATE ACCOUNT LOGIC
-                    val existingEmail = prefs.getString("email", null)
-                    if (existingEmail != null && existingEmail != email) {
-                        errorMessage = "An account already exists. Please log in or use a different email."
-                    } else {
-                        prefs.edit(commit = true) {
-                            putString("email", email)
-                            putString("password", password)
-                            putBoolean("isLoggedIn", true) // Save login state
-                        }
-                        onAuthSuccess()
-                    }
+                    errorMessage = error
                 }
             },
             modifier = Modifier
@@ -131,7 +101,7 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
             }
         ) {
             Text(
-                if (isLoginMode) "Don't have an account? Sign Up"
+                if (isLoginMode) "Don't have an account? Sign up"
                 else "Already have an account? Log In"
             )
         }
