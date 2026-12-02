@@ -52,6 +52,18 @@ class PetChatViewModel : ViewModel() {
     }
 
     fun reactToAction(action: String, petType: String, happiness: Int, hunger: Int, clean: Int) {
+        val targetMilestones = setOf(5, 25, 50, 100)
+        val relevantStat = when (action) {
+            "Play", "Pet" -> happiness
+            "Feed" -> hunger
+            "Clean" -> clean
+            else -> happiness
+        }
+
+        if (relevantStat !in targetMilestones) {
+            return
+        }
+
         viewModelScope.launch {
             try {
                 val model = GenerativeModel(
@@ -75,6 +87,7 @@ class PetChatViewModel : ViewModel() {
                     "Feed" -> "*happily munches the food*"
                     "Play" -> "*bounces around playfully*"
                     "Pet" -> "*leans into your hand happily*"
+                    "Clean" -> "*splashes around freshly cleaned*"
                     else -> "*looks at you with affection*"
                 }
             }

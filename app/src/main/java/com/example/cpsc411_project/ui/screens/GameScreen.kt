@@ -298,7 +298,10 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                             // raises clean meter if soap is dragged over pet
                             if (petBounds.contains(soapCenter)) {
                                 val s = vm.onScrub(dragAmount.getDistance())
-                                if (s != null && s.clean >= 100) showSoap = false
+                                if (s != null) {
+                                    chatViewModel.reactToAction("Clean", s.petType, s.happiness, s.hunger, s.clean)
+                                    if (s.clean >= 100) showSoap = false
+                                }
                             }
                         }
                     }
