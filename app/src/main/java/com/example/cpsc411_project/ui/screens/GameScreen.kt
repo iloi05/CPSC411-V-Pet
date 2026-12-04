@@ -38,6 +38,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import com.example.cpsc411_project.ui.components.SpriteRegion
 import com.example.cpsc411_project.ui.pet.PetViewModel
 
@@ -141,7 +142,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .safeDrawingPadding() // <--- Keeps UI away from status bar
-                .padding(16.dp),
+                .padding(40.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -183,27 +184,10 @@ fun GameScreen(onOpenSettings: () -> Unit) {
 
             Spacer(modifier = Modifier.weight(1f))
 
-            Column(
-                modifier = Modifier.offset(y = (-60).dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                // CHANGED: Now just sets a boolean to true instead of navigating
-                Button(
-                    onClick = { showChatDialog = true },
-                    modifier = Modifier.fillMaxWidth().height(50.dp),
-                    // FIXED: Redundancy caused by import and the names you had, shortened this
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF4CAF50)
-                    )
-                ) {
-                    Text("Chat with your Pet!", fontSize = 18.sp)
-                }
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.Bottom
                 ) {
                     // play button
                     Box(
@@ -261,26 +245,40 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                     }
                     // clean button
                     Box(
-                        modifier = Modifier.weight(1f).height(50.dp),
-                        contentAlignment = Alignment.Center
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.BottomCenter
                     ) {
-                        SpriteAnimation(
-                            sheetRes = R.drawable.clean,
-                            row = 0,
-                            frameCount = 1,
-                            frameSize = 32,
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clickable {
-                                    showSoap = !showSoap
-                                    if (showSoap) soapOffset = Offset.Zero
-                                }
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            // CHANGED: Now just sets a boolean to true instead of navigating
+                            Image(
+                                painter = painterResource(id = R.drawable.chat),
+                                contentDescription = "Chat with your Pet",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(60.dp)
+                                    .clickable { showChatDialog = true }
+                            )
+                            SpriteAnimation(
+                                sheetRes = R.drawable.clean,
+                                row = 0,
+                                frameCount = 1,
+                                frameSize = 32,
+                                modifier = Modifier
+                                    .size(64.dp)
+                                    .clickable {
+                                        showSoap = !showSoap
+                                        if (showSoap) soapOffset = Offset.Zero
+                                    }
+                            )
+                        }
                     }
                 }
-            }
 
-        }
+            }
         // draggable soap (disappears when clean meter reaches 100)
         if (showSoap) {
             Image(
