@@ -106,7 +106,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                 srcX = 0, srcY = 256, srcW = 96, srcH = 192,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 16.dp, bottom = 600.dp)
+                    .padding(start = 16.dp, bottom = 320.dp)
                     .size(width = 192.dp, height = 384.dp)
             )
         }
