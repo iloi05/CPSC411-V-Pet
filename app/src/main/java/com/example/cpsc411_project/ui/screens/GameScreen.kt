@@ -29,7 +29,6 @@ import com.example.cpsc411_project.ui.chat.PetChatViewModel
 import com.example.cpsc411_project.ui.components.ChatDialog
 import com.example.cpsc411_project.ui.components.PetDisplay
 import com.example.cpsc411_project.ui.components.SpriteAnimation
-import com.example.cpsc411_project.ui.components.TiledBackground
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds
@@ -94,9 +93,11 @@ fun GameScreen(onOpenSettings: () -> Unit) {
 
         // If you want to change background make sure to have/change the image named
         // "game_background" in the res/drawable folder
-        TiledBackground(
-            sheetRes = R.drawable.interiorfree,
-            modifier = Modifier.fillMaxSize()
+        Image(
+            painter = painterResource(id = R.drawable.home_background),
+            contentDescription = "Home Background",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
         )
         // cat-tree display
         if (petType == "cat") {

@@ -82,7 +82,7 @@ fun SettingsContent(
         // If you want to change background make sure to have/change the image named
         // "game_background" in the res/drawable folder
         Image(
-            painter = painterResource(id = R.drawable.game_background),
+            painter = painterResource(id = R.drawable.settings_background),
             contentDescription = "Background",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop // Scales image to fill screen while maintaining aspect ratio
