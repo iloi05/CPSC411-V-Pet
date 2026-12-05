@@ -126,9 +126,12 @@ With our chat feature, the app also helps combat loneliness if the palyer has no
 ## Screenshots of all major screens
 - Log in Screen:
 <img width="462" height="895" alt="Screenshot 2026-12-03 203300" src="https://github.com/user-attachments/assets/fa7067b8-2895-446c-bed6-af6eccc6add6" />
+
 - Game Screen:
 <img width="238" height="504" alt="Screenshot 2026-12-03 201747" src="https://github.com/user-attachments/assets/12577cc8-52f7-47ec-a5e4-d99c24c2d57d" />
+
 <img width="471" height="884" alt="Screenshot 2026-12-03 203248" src="https://github.com/user-attachments/assets/8a59bfc9-c047-45f6-9eac-769e2f074eb8" />
+
 - Pick Pet / Loading Screen:
 <img width="448" height="879" alt="Screenshot 2026-12-03 164441" src="https://github.com/user-attachments/assets/8b94e6a1-5977-4b95-a43d-73c8450335d5" />
 
