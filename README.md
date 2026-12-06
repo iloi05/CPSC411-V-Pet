@@ -120,9 +120,10 @@ With our chat feature, the app also helps combat loneliness if the palyer has no
     - Sprites, backgrounds, buttons are bundles in the APK
     - `SoundManager` is run in-precess singleton
     - Soap-scrub collision logic runs on the main thread
-    - Auth validation run through an API
+    - Auth validation uses uses Android’s built-in local storage API: SharedPreferences.
+So when a user signs up, their email and password are saved directly on the device in a private XML file named "user_prefs" via SharedPreferences. When logging in, the app reads the stored email and password from the device's SharedPreferences and checks if they match the user's input.
 5. Key Decisions, Trade-offs & Risks
-  - 
+  - Google's Gemini API was used as it provides the official Google AI SDK for Android (com.google.ai.client.generativeai), designed natively for Kotlin. It also works seamlessly with Kotlin Coroutines and Flows (sendMessageStream), making real-time streaming responses in Jetpack Compose UI simple and efficient, and it natively supports systemInstruction, which allows us to inject dynamic pet state into every request.
 ## Screenshots of all major screens
 - Log in Screen:
 <img width="462" height="895" alt="Screenshot 2026-12-03 203300" src="https://github.com/user-attachments/assets/fa7067b8-2895-446c-bed6-af6eccc6add6" />
