@@ -47,14 +47,16 @@ import com.example.cpsc411_project.ui.pet.PetViewModel
 @Composable
 fun GameScreen(onOpenSettings: () -> Unit) {
     val context = LocalContext.current
-
+    // Pet state viewing
     val vm: PetViewModel = viewModel()
     val state by vm.state.collectAsState()
-
+    // User choice
     val petType = state.petType
+    // for keeping track of meters
     val happiness = state.happiness
     val hunger = state.hunger
     val clean = state.clean
+    // for pet state
     val isEating = state.isEating
     val isPlaying = state.isPlaying
     val isCleaning = state.isCleaning
@@ -94,7 +96,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
         // If you want to change background make sure to have/change the image named
         // "game_background" in the res/drawable folder
         Image(
-            painter = painterResource(id = R.drawable.home_background),
+            painter = painterResource(id = R.drawable.game_background),
             contentDescription = "Home Background",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
@@ -166,6 +168,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // meters
                 listOf(
                     "\uD83D\uDE0A" to happiness,
                     "\uD83C\uDF7D\uFE0F" to hunger,
@@ -182,7 +185,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                 }
 
             }
-
+// ------------------ Buttons ------------------
             Spacer(modifier = Modifier.weight(1f))
 
                 Row(

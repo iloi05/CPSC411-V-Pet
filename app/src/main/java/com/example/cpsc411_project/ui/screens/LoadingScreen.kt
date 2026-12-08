@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.safeDrawingPadding // <--- Added import
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -55,9 +55,10 @@ fun LoadingContent(onPetChosen: (String) -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .safeDrawingPadding(), // <--- Added this line
+            .safeDrawingPadding(),
         contentAlignment = Alignment.Center
     ) {
+        // Background
         Image(
             painter = painterResource(id = R.drawable.loading_screen_bg),
             contentDescription = "Loading Background",
@@ -70,23 +71,23 @@ fun LoadingContent(onPetChosen: (String) -> Unit) {
         ) {
             CircularProgressIndicator()
             Text("Choose your pet!", style = MaterialTheme.typography.headlineMedium)
-
+            // choice buttons
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 PetSelectionCard(
                     petName = "Dog",
-                    imageRes = R.drawable.dog, // Make sure the file is named dog.png
+                    imageRes = R.drawable.dog,
                     onClick = { onPetChosen("dog") }
                 )
                 PetSelectionCard(
                     petName = "Cat",
-                    imageRes = R.drawable.cat, // Make sure the file is named cat.png
+                    imageRes = R.drawable.cat,
                     onClick = { onPetChosen("cat") }
                 )
             }
         }
     }
 }
-
+// Pet choice card with hover animations and click handling
 @Composable
 fun PetSelectionCard(
     petName: String,

@@ -79,8 +79,7 @@ fun SettingsContent(
     var showLogoutDialog by remember { mutableStateOf(false) }
     Box(modifier = Modifier.fillMaxSize()) {
 
-        // If you want to change background make sure to have/change the image named
-        // "game_background" in the res/drawable folder
+
         Image(
             painter = painterResource(id = R.drawable.settings_background),
             contentDescription = "Background",

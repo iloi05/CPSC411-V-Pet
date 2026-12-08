@@ -53,7 +53,7 @@ fun AuthScreen(onAuthSuccess: () -> Unit, viewModel: AuthViewModel = viewModel()
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-
+        // clear error as soon as user edits field
         OutlinedTextField(
             value = password,
             onValueChange = {
@@ -66,7 +66,7 @@ fun AuthScreen(onAuthSuccess: () -> Unit, viewModel: AuthViewModel = viewModel()
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
-
+        // show error of last submit attempt if any
         if (errorMessage != null) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -79,6 +79,7 @@ fun AuthScreen(onAuthSuccess: () -> Unit, viewModel: AuthViewModel = viewModel()
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(
+            // check inputs after sign in button is clicked
             onClick = {
                 val error = viewModel.submit(email, password, isLoginMode)
                 if (error == null) {
