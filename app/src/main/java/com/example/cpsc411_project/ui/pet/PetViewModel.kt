@@ -17,9 +17,11 @@ import kotlin.time.Duration.Companion.seconds
 
 data class PetUiState(
     val petType: String,
+    // for meters
     val happiness: Int,
     val hunger: Int,
     val clean: Int,
+    // pet states
     val isEating: Boolean = false,
     val isPlaying: Boolean = false,
     val isCleaning: Boolean = false
@@ -28,6 +30,7 @@ data class PetUiState(
 class PetViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = PetRepository(app)
     private val _state = MutableStateFlow(
+        // reading what the pet is and their meters
         PetUiState(
             petType = repo.petType,
             happiness = repo.read(Stat.HAPPINESS),
@@ -48,10 +51,11 @@ class PetViewModel(app: Application) : AndroidViewModel(app) {
                         clean = repo.applyDecay(Stat.CLEAN)
                     )
                 }
-                delay(10.seconds)
+                delay(10.seconds) // apply decay every 10 seconds
             }
         }
     }
+    // meters changed and flags animation for ui depending on what state it's in
     fun play(): PetUiState {
         val s = _state.updateAndGet { it.copy(happiness = repo.change(Stat.HAPPINESS,5)) }
         pulse("play") { st, on -> st.copy(isPlaying = on) }
@@ -71,6 +75,7 @@ class PetViewModel(app: Application) : AndroidViewModel(app) {
         pulse("clean") { st, on -> st.copy(isCleaning = on) }
         return s
     }
+    // briefly turn animation flag on for 2 seconds; restarts if called again
     private fun pulse(key: String, set: (PetUiState, Boolean) -> PetUiState) {
         pulseJobs[key]?.cancel()
         pulseJobs[key] = viewModelScope.launch {
@@ -81,6 +86,7 @@ class PetViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private var scrubDistance = 0f
+    // add soap movement to running total; every 120 px reset and apply clean tick (null if not reached)
     fun onScrub(distance: Float): PetUiState? {
         scrubDistance += distance
         if (scrubDistance < 120f) return null

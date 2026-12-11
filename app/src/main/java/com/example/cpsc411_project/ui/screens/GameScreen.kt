@@ -64,7 +64,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
     var showChatDialog by remember { mutableStateOf(false) }
     val chatViewModel: PetChatViewModel = viewModel()
 
-    // --- NEW: Observe the pet's AI reaction ---
+    // --- Observe the pet's AI reaction ---
     val petReaction by chatViewModel.petReaction.collectAsState()
 
     // State for draggable speech bubble
@@ -90,7 +90,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
     var soapCenter by remember { mutableStateOf(Offset.Zero) }
     var petBounds by remember { mutableStateOf(Rect.Zero) }
 
-    // --- NEW: Outer Box for the background ---
+    // --- Outer Box for the background, root container ---
     Box(modifier = Modifier.fillMaxSize()) {
 
         // If you want to change background make sure to have/change the image named
@@ -140,7 +140,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                 .clickable(onClick = onOpenSettings)
         )
 
-        // 2. The existing UI Column (now layered on top of the background)
+        // The existing UI Column layered on top of the background
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -162,7 +162,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                 ),
                 color = Color.White
             )
-            // --- Making the happiness text Black with a shadow ---
+            // --- Making the meter text white with a shadow ---
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
@@ -188,27 +188,27 @@ fun GameScreen(onOpenSettings: () -> Unit) {
 // ------------------ Buttons ------------------
             Spacer(modifier = Modifier.weight(1f))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.Bottom
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.Bottom
+            ) {
+                // play button
+                Box(
+                    modifier = Modifier.weight(1f).height(50.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    // play button
-                    Box(
-                        modifier = Modifier.weight(1f).height(50.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        SpriteAnimation(
-                            sheetRes = R.drawable.play,
-                            row = 0,
-                            frameCount = 1,
-                            frameSize = 32,
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clickable {
-                                    val s = vm.play()
-                                    chatViewModel.reactToAction("Play", s.petType, s.happiness, s.hunger, s.clean)
-                                }
+                    SpriteAnimation(
+                        sheetRes = R.drawable.play,
+                        row = 0,
+                        frameCount = 1,
+                        frameSize = 32,
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clickable {
+                                val s = vm.play()
+                                chatViewModel.reactToAction("Play", s.petType, s.happiness, s.hunger, s.clean)
+                            }
                         )
                     }
                     // pet button
@@ -247,7 +247,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                                 }
                         )
                     }
-                    // clean button
+                    // chat & clean button
                     Box(
                         modifier = Modifier.weight(1f),
                         contentAlignment = Alignment.BottomCenter
@@ -256,7 +256,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            // CHANGED: Now just sets a boolean to true instead of navigating
+                            // opens chat dialog
                             Image(
                                 painter = painterResource(id = R.drawable.chat),
                                 contentDescription = "Chat with your Pet",
@@ -283,7 +283,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                 }
 
             }
-        // draggable soap (disappears when clean meter reaches 100)
+        // draggable soap (disappears when clean meter reaches 100 or when user taps clean button again)
         if (showSoap) {
             Image(
                 painter = painterResource(R.drawable.soap),
@@ -297,7 +297,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                         detectDragGestures { change, dragAmount ->
                             change.consume()
                             soapOffset += dragAmount
-                            // raises clean meter if soap is dragged over pet
+                            // raises clean meter if soap is dragged over pet & is in pet's bounds
                             if (petBounds.contains(soapCenter)) {
                                 val s = vm.onScrub(dragAmount.getDistance())
                                 if (s != null) {
@@ -309,7 +309,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
                     }
             )
         }
-        // --- NEW: Draggable AI Speech Bubble ---
+        // --- Draggable AI Speech Bubble ---
         AnimatedVisibility(
             visible = petReaction != null,
             enter = fadeIn(),
@@ -344,7 +344,7 @@ fun GameScreen(onOpenSettings: () -> Unit) {
         }
     }
 
-    // --- NEW: Chat Popup Dialog ---
+    // --- Chat Popup Dialog ---
     if (showChatDialog) {
         ChatDialog(
             petType = petType,

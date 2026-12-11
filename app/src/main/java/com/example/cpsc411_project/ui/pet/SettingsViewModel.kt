@@ -12,11 +12,11 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     val volume: StateFlow<Float> = _volume.asStateFlow()
 
     fun onScreenShown() {
-        SoundManager.startMusic(getApplication())
+        SoundManager.startMusic(getApplication()) // starts music when in game
     }
 
     fun setVolume(value: Float) {
         _volume.value = value
-        SoundManager.setVolume(getApplication(), value)
+        SoundManager.setVolume(getApplication(), value) // sets volume and persists when modified by user
     }
 }

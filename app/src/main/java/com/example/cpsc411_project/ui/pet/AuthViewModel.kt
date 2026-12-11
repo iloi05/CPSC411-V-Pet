@@ -10,14 +10,14 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
 
     fun onScreenShown() {
-        SoundManager.pauseMusic()
+        SoundManager.pauseMusic() // no music on sign in screen
     }
 
     fun submit(email: String, password: String, isLoginMode: Boolean): String? {
         if (email.isBlank() || password.isBlank()) {
             return "Please fill in all fields."
         }
-
+        // if logging in then check saved credentials against input
         if (isLoginMode) {
             val savedEmail = prefs.getString("email", null)
             val savedPassword = prefs.getString("password", null)
@@ -28,6 +28,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 "Incorrect email or password."
             }
+            // if creating account then save the credentials created
         } else {
             val existingEmail = prefs.getString("email", null)
             return if (existingEmail != null && existingEmail != email) {

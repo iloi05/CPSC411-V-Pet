@@ -51,7 +51,7 @@ import kotlin.math.roundToInt
 fun SettingsScreen(
     onBack: () -> Unit,
     onRepickPet: () -> Unit,
-    onLogout: () -> Unit, // <--- Added logout callback
+    onLogout: () -> Unit, // logout callback
     viewModel: SettingsViewModel = viewModel()
 ) {
     val volume by viewModel.volume.collectAsState()
@@ -87,11 +87,11 @@ fun SettingsContent(
             contentScale = ContentScale.Crop // Scales image to fill screen while maintaining aspect ratio
         )
 
-        // 2. The existing UI Column (now layered on top of the background)
+        // The existing UI Column (layered on top of the background)
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .safeDrawingPadding() // <--- Keeps UI away from status bar
+                .safeDrawingPadding()
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -107,14 +107,14 @@ fun SettingsContent(
             VolumeBar(
                 sheetRes = R.drawable.settings,
                 volume = volume,
-                // volume bar sprite reports change
+                // called with snapped volume (0 to 1)
                 onVolumeChange = onVolumeChange,
                 modifier = Modifier.width(200.dp).height(60.dp),
                 emptyX = 2, fullX = 50, srcY = 195, srcW = 44, srcH = 12,
                 thumbX = 2, thumbY = 214, thumbW = 16, thumbH = 22
             )
 
-            // New Button to trigger the dialog
+            // Button to trigger the dialog
             Button(onClick = { showRepickDialog = true }) {
                 Text("Repick Your Pet")
             }
@@ -145,7 +145,7 @@ fun SettingsContent(
                 TextButton(
                     onClick = {
                         showRepickDialog = false
-                        onRepickPet() // Triggers navigation
+                        onRepickPet()
                     }
                 ) {
                     Text("Yes")
@@ -171,7 +171,7 @@ fun SettingsContent(
                 TextButton(
                     onClick = {
                         showLogoutDialog = false
-                        onLogout() // Triggers navigation and clears state
+                        onLogout()
                     }
                 ) {
                     Text("Yes")
