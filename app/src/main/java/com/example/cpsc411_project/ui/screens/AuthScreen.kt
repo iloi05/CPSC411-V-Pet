@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.cpsc411_project.ui.pet.AuthViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun AuthScreen(onAuthSuccess: () -> Unit, viewModel: AuthViewModel = viewModel()
@@ -20,6 +21,8 @@ fun AuthScreen(onAuthSuccess: () -> Unit, viewModel: AuthViewModel = viewModel()
     var password by remember { mutableStateOf("") }
     var isLoginMode by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var isSubmitting by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         viewModel.onScreenShown()
@@ -80,12 +83,17 @@ fun AuthScreen(onAuthSuccess: () -> Unit, viewModel: AuthViewModel = viewModel()
 
         Button(
             // submit credentials; navigate on success, else show error
+            enabled = !isSubmitting,
             onClick = {
-                val error = viewModel.submit(email, password, isLoginMode)
-                if (error == null) {
-                    onAuthSuccess()
-                } else {
-                    errorMessage = error
+                scope.launch {
+                    isSubmitting = true
+                    val error = viewModel.submit(email, password, isLoginMode)
+                    isSubmitting = false
+                    if (error == null) {
+                        onAuthSuccess()
+                    } else {
+                        errorMessage = error
+                    }
                 }
             },
             modifier = Modifier
